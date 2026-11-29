@@ -1,56 +1,74 @@
 [
   {
     "name": "Axel",
-    "path": "input/axel.jpeg",
-    "original_prompt": "Axel, a young man with short brown hair and blue eyes, wearing a casual leather jacket and jeans, standing in an urban setting.",
-    "features": "Young male, short brown hair, blue eyes, modern casual style, athletic build. Drummer."
+    "path": "input/origin/axel.jpeg",
+    "features": "Axel is a troll drummer: dark gray-green skin, two small horns on the forehead, pointed ears, small tusks, short messy dark hair and a short full beard, glowing yellow eyes, heavily tattooed arms, sleeveless black t-shirt with a small skull, dark baggy shorts and sneakers. Very robust, stocky, broad-shouldered and heavily muscular.",
+    "race": "troll",
+    "horns": true,
+    "build": "robust"
   },
   {
     "name": "BarTender",
-    "path": "input/bartender.jpeg",
-    "original_prompt": "A professional waiter in a classic white shirt and black vest, holding a tray in a cozy dimly lit restaurant background.",
-    "features": "Male, clean-shaven, professional attire, friendly expression."
+    "path": "input/origin/bartender.jpeg",
+    "features": "The bartender is a hulking green-skinned troll with heavy tusks, a scarred face and a few tufts of hair, wearing massive spiked plate armor with skulls and holding a wooden tankard or barrel. Very robust and heavily muscular.",
+    "race": "troll",
+    "horns": false,
+    "build": "robust"
   },
   {
     "name": "Druid",
-    "path": "input/druid.jpeg",
-    "original_prompt": "An ancient druid with a long white beard and flowing green robes, holding a wooden staff decorated with leaves in a mystical forest.",
-    "features": "Elderly male, long white beard, green robes, mystical aura, wise expression."
+    "path": "input/origin/druid.jpeg",
+    "features": "The druid is an elderly human man: long gray hair, a long white-gray beard, glowing red eyes, a wise stern face, a green tunic with studded leather armor and chains, and a wooden basket full of hops. Normal round human ears, normal skin color.",
+    "race": "human",
+    "horns": false,
+    "build": "average"
   },
   {
     "name": "Monk",
-    "path": "input/monk.jpeg",
-    "original_prompt": "A serene monk in brown robes, sitting in a meditative pose within a peaceful stone monastery courtyard.",
-    "features": "Male, shaved head, brown monastic habit, peaceful expression, humble appearance."
+    "path": "input/origin/monk.jpeg",
+    "features": "The monk is a human man with a gaunt, elongated, clean-shaven face (absolutely no beard and no mustache), a bald head with thin gray hair on the sides, a black hooded robe with a draped cowl, a leather belt, a holy book and a red rosary in his hands, and sandals. Normal round human ears, normal skin color.",
+    "race": "human",
+    "horns": false,
+    "build": "gaunt"
   },
   {
     "name": "Patricia",
-    "path": "input/patricia.jpeg",
-    "original_prompt": "Patricia, a woman with long wavy red hair and green eyes, wearing a floral summer dress holding a violin in a bright sunny garden.",
-    "features": "Female, long wavy red hair, green eyes, summer attire, violinist."
+    "path": "input/origin/patricia.jpeg",
+    "features": "Patricia is a female troll violinist: olive-green skin, long wavy black hair, pointed ears, small fangs, a sly smile, a delicate narrow feminine face with absolutely no beard and no facial hair, black spiked leather armor with a corset and a long dark skirt. Slender, slim, graceful and stylized, with a fine feminine figure, not bulky.",
+    "race": "troll",
+    "horns": false,
+    "build": "slender"
   },
   {
     "name": "Pedro",
-    "path": "input/pedro.jpeg",
-    "original_prompt": "Pedro, a middle-aged man with short salt-and-pepper hair and a friendly smile, wearing a blue button-down shirt with a bass guitar.",
-    "features": "Middle-aged male, salt-and-pepper hair, approachable look, casual attire, bassist."
+    "path": "input/origin/pedro.jpeg",
+    "features": "Pedro is a green-skinned troll bassist: tusks, pointed ears, dark hair tied in a ponytail, a full dark beard, a ragged beige jacket over a black shirt, a dark ragged kilt, and bare feet.",
+    "race": "troll",
+    "horns": false,
+    "build": "average"
   },
   {
     "name": "Prima",
-    "path": "input/prima.jpeg",
-    "original_prompt": "A young girl with blonde pigtails and a curious expression, wearing a colorful sweater, singing with energy.",
-    "features": "Young female, blonde hair in pigtails, youthful features, vocalist, singer."
+    "path": "input/origin/prima.jpeg",
+    "features": "Prima is a troll: gray-green skin, pointed ears, round glasses, short dark hair and a thick full dark beard, small tusks, a gray t-shirt and blue jeans. Very robust, stocky, broad-shouldered, barrel-chested and heavily built.",
+    "race": "troll",
+    "horns": false,
+    "build": "robust"
   },
   {
     "name": "Rubo",
-    "path": "input/rubo.jpeg",
-    "original_prompt": "Rubo, a tall man with a short beard and dark hair, wearing a dark hoodie and playing second guitar.",
-    "features": "Male, short beard, dark hair, casual urban style, second guitarist."
+    "path": "input/origin/rubo.jpeg",
+    "features": "Rubo is a muscular green-skinned troll: pointed ears, tusks, an orange beanie, a short white beard, a black sleeveless puffer vest, brown work pants and boots, holding a spiked mace.",
+    "race": "troll",
+    "horns": false,
+    "build": "robust"
   },
   {
     "name": "Saul",
-    "path": "input/saul.jpeg",
-    "original_prompt": "Saul, a man with glasses and a neatly trimmed beard, wearing a professional suit playing lead guitar.",
-    "features": "Male, wears glasses, trimmed beard, formal attire, lead guitarist."
+    "path": "input/origin/saul.jpeg",
+    "features": "Saul is a lean troll lead guitarist: gray-green skin, two small horns on the forehead, pointed ears, glowing yellow eyes, a long black ponytail decorated with small bones, a long black coat over a band t-shirt, gray pants and sneakers.",
+    "race": "troll",
+    "horns": true,
+    "build": "lean"
   }
 ]

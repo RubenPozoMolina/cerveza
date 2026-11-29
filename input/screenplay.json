@@ -1,0 +1,81 @@
+{
+  "title": "Cerveza",
+  "audio": "input/Cerveza.mp3",
+  "style": "Hand-drawn gothic comic-book caricature with bold black ink outlines, cross-hatching and flat cel-shaded colors, epic fantasy mood, dark palette of purple, crimson and gray with green magical accents.",
+  "scenes": [
+    {
+      "id": 1,
+      "title": "Lost in the forest",
+      "summary": "The monk wanders alone through a dark, misty forest. He is lost and increasingly frightened, jumping at every sound and looking for a way out.",
+      "location": {
+        "name": "Misty enchanted forest",
+        "description": "A dense, ancient forest at dusk with tall twisted trees, thick low fog and faint green magical lights floating between the trunks. No path is visible and every direction looks the same.",
+        "lighting": "Dim, cold moonlight filtered through the branches, with soft green glows and rim lights.",
+        "time_of_day": "dusk"
+      },
+      "characters": [
+        {
+          "name": "Monk",
+          "image": "input/normalized/monk.png",
+          "role": "protagonist",
+          "state": "Lost and afraid: uneasy, wary and nervous, but not terrified."
+        }
+      ],
+      "mood": "Eerie, tense and slightly comic.",
+      "shots": [
+        {
+          "id": 1,
+          "description": "Establishing shot of the forest. Thick fog drifts between the trees and green lights flicker in the distance. Nothing moves.",
+          "camera": "Wide shot, slow push-in",
+          "characters": [],
+          "duration_seconds": 4
+        },
+        {
+          "id": 2,
+          "description": "The monk enters the frame from the left, walking slowly with his book and red rosary in his hands. He looks around, unsure of where he is.",
+          "camera": "Wide tracking shot following him from the side",
+          "characters": ["Monk"],
+          "action": "Walks slowly, turning his head left and right.",
+          "emotion": "Confused and uneasy",
+          "duration_seconds": 5
+        },
+        {
+          "id": 3,
+          "description": "Close-up of the monk's face. His eyes are slightly widened and his eyebrows raised, his mouth tense. He realizes he is lost and gulps.",
+          "camera": "Close-up, slight handheld shake",
+          "characters": ["Monk"],
+          "action": "Swallows hard and clutches the rosary.",
+          "emotion": "Fear and worry",
+          "duration_seconds": 3
+        },
+        {
+          "id": 4,
+          "description": "A twig snaps somewhere in the fog. The monk freezes, then glances sideways with a wary look and keeps walking faster.",
+          "camera": "Medium shot, quick whip pan toward the sound and back",
+          "characters": ["Monk"],
+          "action": "Freezes, glances sideways, then hurries along.",
+          "emotion": "Startled but trying to stay composed",
+          "duration_seconds": 4
+        },
+        {
+          "id": 5,
+          "description": "The monk reaches a fork between two identical foggy paths and spins around in place, not knowing which way to go. Green lights drift behind him.",
+          "camera": "Medium wide shot, slow orbit around him",
+          "characters": ["Monk"],
+          "action": "Looks down one path, then the other, then at the sky.",
+          "emotion": "Lost and indecisive",
+          "duration_seconds": 5
+        },
+        {
+          "id": 6,
+          "description": "The monk disappears into the fog, hugging his book. The fog closes behind him and the forest is empty again.",
+          "camera": "Wide shot, slow pull-back",
+          "characters": ["Monk"],
+          "action": "Walks away into the mist.",
+          "emotion": "Anxious",
+          "duration_seconds": 4
+        }
+      ]
+    }
+  ]
+}
