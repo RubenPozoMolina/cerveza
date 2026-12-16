@@ -10,7 +10,7 @@ from src.flux_image_editor import FluxImageEditor  # noqa: E402
 def main():
     editor = FluxImageEditor()
     editor.edit(
-        image=ROOT / "input" / "monk.jpeg",
+        image=ROOT / "input" / "origin" / "monk.jpeg",
         prompt=(
             "Keep exactly the same illustration style as the input image: a hand-drawn "
             "gothic comic-book illustration with bold black ink outlines, heavy "
