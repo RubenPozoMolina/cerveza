@@ -1,3 +1,5 @@
+import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -5,31 +7,48 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from src.flux_image_editor import FluxImageEditor  # noqa: E402
+from scripts.common import TAIL_CONSTRAINTS, build_prompt, load_characters
+
+MOOD = (
+    "Replace the confident expression with an exaggerated cartoon caricature expression "
+    "of mild fear and unease, not terror: slightly widened eyes, raised eyebrows, a "
+    "tense wobbly mouth and a wary sideways glance, as if he heard something nearby. "
+    "He is nervous but not screaming. Keep the same epic, heroic fantasy pose."
+)
 
 
 def main():
+    parser = argparse.ArgumentParser(
+        description="Afraid monk: normalized character style with a mild fear expression."
+    )
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--steps", type=int, default=50)
+    args = parser.parse_args()
+
+    characters = load_characters(["monk"])
+    monk = characters[0]
+
+    source = ROOT / monk["path"]
+    if not source.exists():
+        raise SystemExit(f"Source image not found: {source}")
+
+    base_prompt = build_prompt(monk)
+    # Insert the mood clause before the final negative constraints so they stay
+    # at the end of the prompt.
+    prompt = base_prompt.replace(
+        TAIL_CONSTRAINTS, MOOD + " " + TAIL_CONSTRAINTS
+    )
+
+    output = ROOT / "output" / "afraid_monk.png"
     editor = FluxImageEditor()
     editor.edit(
-        image=ROOT / "input" / "monk.jpeg",
-        prompt=(
-            "Keep exactly the same illustration style as the input image: a hand-drawn "
-            "gothic comic-book illustration with bold black ink outlines, heavy "
-            "cross-hatching, flat cel-shaded colors and a dark purple, crimson and gray "
-            "palette. It must look like a drawn caricature, not a photo and not a "
-            "realistic painting. Keep the same monk: the same gaunt, elongated face with "
-            "a bald head and thin gray hair on the sides, the same black hooded robe with "
-            "a draped cowl, the same leather belt, the same holy book and red rosary in "
-            "his hand, the same sandals and the same walking pose. Move him from the "
-            "cloister into a dense, misty forest, drawn in the same ink-and-cel comic "
-            "style, with a few stormy purple touches. Give him an exaggerated cartoon "
-            "caricature expression of mild fear and unease, not terror: slightly "
-            "widened eyes, raised eyebrows, a tense wobbly mouth and a wary sideways "
-            "glance, as if he heard something nearby. He is nervous but not screaming."
-        ),
-        output_path=ROOT / "output" / "afraid_monk.jpeg",
-        seed=42,
+        image=source,
+        prompt=prompt,
+        output_path=output,
+        num_inference_steps=args.steps,
+        seed=args.seed,
     )
-    print(f"Image saved to {ROOT / 'output' / 'afraid_monk.jpeg'}")
+    print(f"Image saved to {output}")
 
 
 if __name__ == "__main__":
