@@ -36,10 +36,10 @@ pip install --upgrade pip
 
 Check that the prompt shows the venv is active (`which pip` must point to `.venv/bin/pip`).
 
-Install PyTorch with the CUDA version that matches your machine (see <https://pytorch.org/get-started/locally/>), for example:
+Install PyTorch **and torchvision together**, from the same index and with the CUDA version that matches your machine (see <https://pytorch.org/get-started/locally/>), for example:
 
 ```bash
-pip install torch --index-url https://download.pytorch.org/whl/cu128
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
 ```
 
 Then install the remaining dependencies:
@@ -48,7 +48,13 @@ Then install the remaining dependencies:
 pip install -r requirements.txt
 ```
 
-`torchvision` is required: without it, loading the FLUX.2 text processor fails with `ValueError: The component <class '...pixtral.processing_pixtral._LazyModule.__getattr__.<locals>.Placeholder'> ... cannot be loaded`. If you see that error, run `pip install torchvision` inside the virtual environment.
+`torchvision` is required: without it, loading the FLUX.2 text processor fails with `ValueError: The component <class '...pixtral.processing_pixtral._LazyModule.__getattr__.<locals>.Placeholder'> ... cannot be loaded`.
+
+`torch` and `torchvision` must be built for the same CUDA version. A plain `pip install torchvision` (or letting `pip install -r requirements.txt` pull it in) downloads the default PyPI build, which may target a different CUDA version than your `torch`. In that case importing `transformers` or `diffusers` fails with `RuntimeError: Detected that PyTorch and torchvision were compiled with different CUDA major versions` followed by `Could not import module 'PreTrainedModel'`. Check the versions with `pip list | grep -E "^(torch|torchvision) "` (both must end with the same suffix, e.g. `+cu128`) and fix it by reinstalling torchvision from the index that matches your `torch`:
+
+```bash
+pip install --force-reinstall --no-deps torchvision --index-url https://download.pytorch.org/whl/cu128
+```
 
 If a CUDA-enabled PyTorch is already installed system-wide, create the venv with access to the system packages instead and skip the PyTorch step, so it is not downloaded again:
 
