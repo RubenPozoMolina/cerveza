@@ -1,7 +1,6 @@
 {
   "title": "Cerveza",
   "audio": "input/Cerveza.mp3",
-  "style": "Hand-drawn gothic comic-book caricature with bold black ink outlines, cross-hatching and flat cel-shaded colors, epic fantasy mood, dark palette of purple, crimson and gray with green magical accents.",
   "scenes": [
     {
       "id": 1,
@@ -11,13 +10,16 @@
         "name": "Misty enchanted forest",
         "description": "A dense, ancient forest at dusk with tall twisted trees, thick low fog and faint green magical lights floating between the trunks. No path is visible and every direction looks the same.",
         "lighting": "Dim, cold moonlight filtered through the branches, with soft green glows and rim lights.",
-        "time_of_day": "dusk"
+        "time_of_day": "dusk",
+        "empty_scene": "a completely empty, deserted landscape: only trees, fog, moonlight and floating green lights",
+        "ambient_motion": "fog drifting slowly between the trees and green lights flickering"
       },
       "characters": [
         {
           "name": "Monk",
           "image": "input/normalized/monk.png",
           "role": "protagonist",
+          "appearance": "The monk is an adult MAN: a gaunt, elongated, clean-shaven male face with no beard and no mustache, a bald head with thin gray hair on the sides only, a flat masculine chest and a long thin neck. He wears a plain BLACK hooded monk robe (a long cassock, one single garment) with a draped cowl around the shoulders, falling in one piece all the way down to his ankles and covering his legs completely, a brown leather belt and sandals, and carries a holy book and a red rosary. The robe stays black, it is never green. He NEVER wears pants, trousers or leggings: his legs are always hidden under the long skirt of the robe, and only his sandaled feet show below the hem.",
           "state": "Lost and afraid: uneasy, wary and nervous, but not terrified."
         }
       ],
@@ -36,6 +38,7 @@
           "camera": "Wide tracking shot following him from the side",
           "characters": ["Monk"],
           "action": "Walks slowly, turning his head left and right.",
+          "end_pose": "He has stopped walking with both feet planted side by side, his body turned three quarters toward the camera, his head turned toward the viewer looking up and around with raised eyebrows, and his free hand lifted open at chest height in a gesture of confusion while the other hand still holds the book.",
           "emotion": "Confused and uneasy",
           "duration_seconds": 5
         },
@@ -45,6 +48,7 @@
           "camera": "Close-up, slight handheld shake",
           "characters": ["Monk"],
           "action": "Swallows hard and clutches the rosary.",
+          "end_pose": "His chin is tucked down, his eyes are wide and looking down at his hands, his shoulders are raised, and he clutches the red rosary tightly against his chest with both hands.",
           "emotion": "Fear and worry",
           "duration_seconds": 3
         },
@@ -54,15 +58,17 @@
           "camera": "Medium shot, quick whip pan toward the sound and back",
           "characters": ["Monk"],
           "action": "Freezes, glances sideways, then hurries along.",
+          "end_pose": "He leans forward into a hurried stride, the long skirt of his black robe billowing around his legs so that no leg shows, only the sandaled feet below the hem, his head turned sharply to look over his shoulder toward the sound, and the book pressed against his chest with both arms.",
           "emotion": "Startled but trying to stay composed",
           "duration_seconds": 4
         },
         {
           "id": 5,
-          "description": "The monk reaches a fork between two identical foggy paths and spins around in place, not knowing which way to go. Green lights drift behind him.",
-          "camera": "Medium wide shot, slow orbit around him",
+          "description": "The monk reaches a fork between two identical foggy paths and turns slowly in place, not knowing which way to go. Green lights drift behind him.",
+          "camera": "Medium shot from the knees up, so the face and the hands are large and clearly visible, with a very slow, gentle orbit around him",
           "characters": ["Monk"],
           "action": "Looks down one path, then the other, then at the sky.",
+          "end_pose": "His face is tilted up toward the sky with his mouth slightly open, his body is turned a quarter of the way around, one hand is held open in front of his chest with the fingers clearly visible, and the other arm holds the book.",
           "emotion": "Lost and indecisive",
           "duration_seconds": 5
         },
@@ -72,8 +78,82 @@
           "camera": "Wide shot, slow pull-back",
           "characters": ["Monk"],
           "action": "Walks away into the mist.",
+          "end_pose": "He is seen from behind walking away from the camera, his back turned, his head slightly bowed, hugging the book against his chest, mid-step with one foot lifted.",
           "emotion": "Anxious",
           "duration_seconds": 4
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "The Troll Tavern",
+      "summary": "Just when the lost monk is about to give up, warm light appears between the trees. He finds a clearing with a crooked old inn built into a giant tree, the Troll Tavern, and a huge troll bartender welcomes him at the door.",
+      "location": {
+        "name": "The Troll Tavern clearing",
+        "description": "A small clearing at the edge of the misty forest with an old half-timbered medieval inn built into the roots of a giant tree, mossy stone arch, a wooden hanging sign that reads LA TABERNA TROLL, warm hanging lanterns, a fireplace glowing inside, wooden benches and tables, barrels and a cobblestone yard.",
+        "lighting": "Cold moonlight and green fog outside, with warm amber light and orange glows pouring out of the tavern door and windows.",
+        "time_of_day": "night",
+        "image": "input/tavern.jpeg",
+        "empty_scene": "a completely empty, quiet clearing in front of the tavern: the cobblestone yard, the barrels, the wooden benches, the lanterns and the giant tree",
+        "ambient_motion": "fog drifting slowly across the cobblestones, lantern flames flickering and warm light dancing"
+      },
+      "characters": [
+        {
+          "name": "Monk",
+          "image": "input/normalized/monk.png",
+          "role": "protagonist",
+          "appearance": "The monk is an adult MAN: a gaunt, elongated, clean-shaven male face with no beard and no mustache, a bald head with thin gray hair on the sides only, a flat masculine chest and a long thin neck. He wears a plain BLACK hooded monk robe (a long cassock, one single garment) with a draped cowl around the shoulders, falling in one piece all the way down to his ankles and covering his legs completely, a brown leather belt and sandals, and carries a holy book and a red rosary. The robe stays black, it is never green. He NEVER wears pants, trousers or leggings: his legs are always hidden under the long skirt of the robe, and only his sandaled feet show below the hem.",
+          "state": "Relieved and curious, but still a little wary."
+        },
+        {
+          "name": "Bartender",
+          "image": "input/normalized/bartender.png",
+          "role": "supporting",
+          "appearance": "The bartender is a hulking green-skinned TROLL, twice as tall and three times as wide as the monk, with heavy tusks, a scarred face, a brown braided beard and a few tufts of hair, wearing massive spiked gray plate armor decorated with skulls, a fur loincloth with chains, and carrying a big wooden barrel tankard with metal bands.",
+          "state": "Jovial and welcoming, with a toothy grin."
+        }
+      ],
+      "mood": "Warm, welcoming and funny, a relief after the eerie forest.",
+      "shots": [
+        {
+          "id": 1,
+          "description": "Establishing shot of the Troll Tavern. The fog clears and the crooked inn built into the giant tree appears, glowing with warm amber light, its sign swaying slightly. Nothing else moves.",
+          "camera": "Wide shot, slow push-in toward the tavern",
+          "characters": [],
+          "location_reference": true,
+          "duration_seconds": 4
+        },
+        {
+          "id": 2,
+          "description": "The monk comes out of the fog at the edge of the clearing, seen from behind, and stops dead when he sees the glowing tavern ahead of him.",
+          "camera": "Medium wide shot from behind the monk, slow dolly forward",
+          "characters": ["Monk"],
+          "location_reference": true,
+          "action": "Walks out of the fog and stops, staring at the tavern.",
+          "end_pose": "He stands still seen from behind, his shoulders dropped in relief, his head lifted toward the glowing tavern sign, the book hanging low in one hand and his other hand raised halfway toward the light as if reaching for it.",
+          "emotion": "Amazed and relieved",
+          "duration_seconds": 4
+        },
+        {
+          "id": 3,
+          "description": "Close-up of the monk's face lit by the warm light of the tavern. He reads the sign, his eyes light up and a hopeful smile slowly appears on his face.",
+          "camera": "Close-up, slow push-in on his face",
+          "characters": ["Monk"],
+          "action": "Reads the sign of the tavern and smiles with relief.",
+          "end_pose": "His head is lifted and slightly tilted, his eyes are bright and wide open looking up at the sign, a hopeful smile on his face, and he holds the red rosary loosely in one hand in front of his chest.",
+          "emotion": "Hope and relief",
+          "duration_seconds": 3
+        },
+        {
+          "id": 4,
+          "description": "The monk reaches the tavern door. The huge troll bartender fills the doorway, towering over him with a wooden tankard in his hand, and greets him with a big toothy grin. The monk looks up at him, small and startled.",
+          "camera": "Wide shot from a low angle at the door, slow push-in",
+          "characters": ["Monk", "Bartender"],
+          "location_reference": true,
+          "action": "The monk stops in front of the door and looks up while the troll bartender leans down and offers his tankard.",
+          "end_pose": "The monk has taken a small step back with both hands clutching the book to his chest and his head tilted far back, looking up with wide eyes, while the troll bartender bends forward from the doorway with a huge toothy grin and holds out his wooden tankard toward the monk with one big arm.",
+          "emotion": "Startled but curious, the troll jovial",
+          "duration_seconds": 5
         }
       ]
     }

@@ -7,38 +7,48 @@ sys.path.insert(0, str(ROOT))
 
 from src.flux_image_editor import FluxImageEditor  # noqa: E402
 from src.video_generator import VideoGenerator  # noqa: E402
+from scripts.common import STYLE, load_characters  # noqa: E402
 
-STYLE = (
-    "Keep exactly the same illustration style as the input image: a hand-drawn gothic "
-    "comic-book caricature with bold black ink outlines, heavy cross-hatching, flat "
-    "cel-shaded colors and a dark purple, crimson and gray palette. It must look like a "
-    "drawn caricature, not a photo and not a realistic painting. Keep exactly the same "
-    "monk: the same gaunt, elongated face with a bald head and thin gray hair on the "
-    "sides, no beard, no horns, the same black hooded robe with a draped cowl, the same "
-    "leather belt, the same holy book and red rosary in his hands and the same sandals. "
+# Character description shared by the start/end image prompts, taken from the
+# normalized character sheet so it stays in sync with input/characters.json.
+_monk = load_characters(["monk"])[0]
+CHARACTER = (
+    f"Keep exactly the same character as the input image: {_monk['features']} "
+    "The character has no horns of any kind. "
+    "Render everything in the same style: " + STYLE + " "
+)
+
+WALKING = (
+    "Show him full body, captured mid-stride while walking: one foot planted on the "
+    "ground and the other leg lifted forward in a clear walking pose, body leaning "
+    "slightly forward in motion, robe swinging with the step. He is clearly walking, "
+    "not standing still."
 )
 
 START_PROMPT = (
-    STYLE
-    + "Show him full body, walking calmly and looking ahead with a neutral, slightly "
-    "curious expression. Place him at the edge of a dark enchanted forest at dusk, with "
-    "thick low fog and faint green magical lights between the trees."
+    CHARACTER
+    + WALKING
+    + " Looking ahead with a neutral, slightly curious expression. Place him at the edge "
+    "of a dark enchanted forest at dusk, with thick low fog and faint green magical "
+    "lights between the trees."
 )
 
 END_PROMPT = (
-    STYLE
-    + "Show him full body, walking, deep inside a dense, misty enchanted forest at dusk "
-    "with faint green magical lights. Give him an exaggerated cartoon expression of mild "
-    "fear and unease, not terror: slightly widened eyes, raised eyebrows, a tense wobbly "
-    "mouth and a wary sideways glance, as if he heard something nearby. He is nervous "
-    "but not screaming."
+    "Keep the input image exactly as it is: the same character design, the same face, "
+    "head, body proportions, outfit, colors, held objects, stylized 3D animated "
+    "style, camera framing and lighting. Change ONLY the pose and the facial "
+    "expression: he is now deep inside a dense, misty enchanted forest at night, "
+    "captured mid-stride while walking, with one foot lifted forward. Give him an "
+    "exaggerated cartoon expression of mild fear and unease, not terror: slightly "
+    "widened eyes, raised eyebrows, a tense wobbly mouth and a wary sideways glance, "
+    "as if he heard something nearby. He is nervous but not screaming. No text."
 )
 
 VIDEO_PROMPT = (
-    "A hand-drawn gothic comic-book animation with bold black ink outlines and flat "
-    "colors. The monk walks through a misty enchanted forest with green magical lights. "
-    "He looks around nervously and gradually realizes he is lost, ending up worried and "
-    "glancing sideways."
+    "A stylized 3D animated feature film scene, Pixar / DreamWorks style, with smooth "
+    "surfaces and soft cinematic lighting. The monk walks through a misty enchanted "
+    "forest with green magical lights. He looks around nervously and gradually realizes "
+    "he is lost, ending up worried and glancing sideways."
 )
 
 
@@ -61,25 +71,41 @@ def main():
         action="store_true",
         help="regenerate the start and end images even if they already exist",
     )
+    parser.add_argument(
+        "--skip-end-image",
+        action="store_true",
+        help="reuse the existing end image instead of regenerating it "
+        "(useful when only the start image changed)",
+    )
     args = parser.parse_args()
 
-    # Step 1: create the start and end images from the normalized image.
-    jobs = [
-        (path, prompt)
-        for path, prompt in ((args.first, START_PROMPT), (args.last, END_PROMPT))
-        if args.regenerate or not Path(path).exists()
-    ]
-    if jobs:
+    # Step 1a: create the start image from the normalized character sheet.
+    if args.regenerate or not Path(args.first).exists():
         editor = FluxImageEditor()
-        editor.edit_many(
-            images=[args.source] * len(jobs),
-            prompts=[prompt for _, prompt in jobs],
-            output_paths=[path for path, _ in jobs],
+        editor.edit(
+            image=args.source,
+            prompt=START_PROMPT,
+            output_path=args.first,
             seed=args.seed,
         )
         editor.unload()
-        for path, _ in jobs:
-            print(f"Image saved to {path}")
+        print(f"Image saved to {args.first}")
+
+    # Step 1b: create the end image FROM the start image, so the character
+    # design stays identical and only the pose/expression/scenery change.
+    # (--skip-end-image keeps an end image the user already approved.)
+    end_missing = args.regenerate and not args.skip_end_image
+    if end_missing or not Path(args.last).exists():
+        source_for_end = args.first if Path(args.first).exists() else args.source
+        editor = FluxImageEditor()
+        editor.edit(
+            image=source_for_end,
+            prompt=END_PROMPT,
+            output_path=args.last,
+            seed=args.seed,
+        )
+        editor.unload()
+        print(f"Image saved to {args.last}")
 
     # Step 2: generate the video between both images.
     generator = VideoGenerator()
