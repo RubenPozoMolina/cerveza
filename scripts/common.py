@@ -1,25 +1,42 @@
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from src.style_guide import StyleGuide  # noqa: E402
 
 NORMALIZED_DIR = ROOT / "input" / "normalized"
 CHARACTERS_FILE = ROOT / "input" / "characters.json"
+SCREENPLAY_FILE = ROOT / "input" / "screenplay.json"
+
+# The visual style and the setting of the film live in a markdown file, outside of the
+# code: `input/style.md`. Edit that file to change the look of every generated asset.
+STYLE_GUIDE = StyleGuide.load()
+
+# Shared visual style for every generated asset, so images and videos stay consistent
+# across the whole project. Composed from the "base style" section of the style guide.
+STYLE = STYLE_GUIDE.fragment("base style").strip()
+
+# Used by the character sheets: the background must stay an empty void so the character
+# is easy to reuse across shots.
+TAIL_CONSTRAINTS = "No buildings, no trees, no ground details, no text."
+
+# Used by the film frames: here the scenery is the point, only the overlay text is banned.
+# Composed from the "negative" section of the style guide.
+FILM_TAIL_CONSTRAINTS = STYLE_GUIDE.fragment("negative").strip()
 
 PROMPT_TEMPLATE = (
-    "Transform the character from the input image into a stylized 3D animated "
-    "character, like a modern 3D animated feature film (Pixar / DreamWorks style). "
-    "{features} {horns} Keep the same face, hair, beard (or lack of beard), outfit, "
-    "colors and any held instrument or object as in the input image. The result must "
-    "be a fully 3D rendered character with smooth stylized surfaces, soft studio "
-    "lighting, rounded appealing shapes and slightly exaggerated cartoon proportions: "
-    "not a flat drawing, not a photo and not a realistic painting. Show the full body, "
-    "standing and facing the camera straight on, in an epic, heroic fantasy pose with "
-    "a confident expression, with enhanced fantasy details on the outfit. Remove the "
-    "original scenery completely: the background is an empty, plain dark charcoal "
-    "void, with only swirling low green mist around the feet and soft glowing green "
-    "magical lights and sparks floating around the character, casting a green rim "
-    "light. No buildings, no trees, no ground details, no text."
+    "Transform the character from the input image into a {style} "
+    "Keep the same face, hair, beard (or lack of beard), outfit, colors and any held "
+    "instrument or object as in the input image. "
+    "Show the full body, standing and facing the camera straight on, in an epic, heroic "
+    "fantasy pose with a confident expression, with enhanced fantasy details on the "
+    "outfit. Remove the original scenery completely: the background is an empty, plain "
+    "dark charcoal void, with only swirling low green mist around the feet and soft "
+    "glowing green magical lights and sparks floating around the character, casting a "
+    "green rim light. No buildings, no trees, no ground details, no text."
 )
 
 HORNS = {
@@ -27,13 +44,17 @@ HORNS = {
     False: "The character has NO horns of any kind: the head is hornless.",
 }
 
-TAIL_CONSTRAINTS = "No buildings, no trees, no ground details, no text."
 
-
-def build_prompt(character: dict) -> str:
+def build_prompt(character: dict, style: str = STYLE) -> str:
     return PROMPT_TEMPLATE.format(
-        features=character["features"], horns=HORNS[character["horns"]]
+        style=style, features=character["features"], horns=HORNS[character["horns"]]
     )
+
+
+def load_screenplay(path: str | Path | None = None) -> dict:
+    """Read the film script (scenes and shots) from `input/screenplay.json`."""
+    screenplay_file = Path(path) if path else SCREENPLAY_FILE
+    return json.loads(screenplay_file.read_text(encoding="utf-8"))
 
 
 def load_characters(names: list[str] | None) -> list[dict]:

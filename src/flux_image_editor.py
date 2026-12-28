@@ -96,28 +96,41 @@ class FluxImageEditor:
 
     def edit(
         self,
-        image: str | Path | Image.Image | list[str | Path | Image.Image],
+        image: str | Path | Image.Image | list[str | Path | Image.Image] | None,
         prompt: str,
         output_path: str | Path | None = None,
         num_inference_steps: int = 50,
         guidance_scale: float = 4.0,
         seed: int | None = None,
         max_side: int = 1024,
+        size: tuple[int, int] | None = None,
     ) -> Image.Image:
         """Edit one or more reference images according to the prompt.
 
         Args:
-            image: path, PIL image, or a list of them (reference images).
+            image: path, PIL image, or a list of them (reference images); None generates
+                the image from the prompt alone, with no image reference.
             prompt: description of the transformation to apply.
             output_path: if given, the result is saved to this path.
             num_inference_steps: number of denoising steps.
             guidance_scale: strength of the prompt guidance.
             seed: seed for reproducible results.
             max_side: maximum side length (px) of the output image.
+            size: exact (width, height) of the saved image, e.g. (1080, 1350). When given it
+                replaces the size derived from the reference image and `max_side`. The model
+                needs multiples of 16, so it renders at the next multiple and the result is
+                resized to exactly `size`.
         """
         prompt_embeds = self.encode_prompt(prompt)
         return self._generate(
-            image, prompt_embeds, output_path, num_inference_steps, guidance_scale, seed, max_side
+            image,
+            prompt_embeds,
+            output_path,
+            num_inference_steps,
+            guidance_scale,
+            seed,
+            max_side,
+            size,
         )
 
     def edit_many(
@@ -129,6 +142,7 @@ class FluxImageEditor:
         guidance_scale: float = 4.0,
         seed: int | None = None,
         max_side: int = 1024,
+        size: tuple[int, int] | None = None,
     ) -> list[Image.Image]:
         """Edit several images, each with its own prompt, loading the text encoder only once.
 
@@ -157,29 +171,40 @@ class FluxImageEditor:
                     guidance_scale,
                     seed,
                     max_side,
+                    size,
                 )
             )
         return results
 
     def _generate(
         self,
-        image: str | Path | Image.Image | list[str | Path | Image.Image],
+        image: str | Path | Image.Image | list[str | Path | Image.Image] | None,
         prompt_embeds: torch.Tensor,
         output_path: str | Path | None,
         num_inference_steps: int,
         guidance_scale: float,
         seed: int | None,
         max_side: int,
+        size: tuple[int, int] | None = None,
     ) -> Image.Image:
-        images = [self._load_image(i) for i in (image if isinstance(image, list) else [image])]
-        width, height = self._output_size(images[0], max_side)
+        images = [] if image is None else [self._load_image(i) for i in (image if isinstance(image, list) else [image])]
+        if size is not None:
+            width, height = self._round_up(size[0]), self._round_up(size[1])
+        elif images:
+            width, height = self._output_size(images[0], max_side)
+        else:
+            # No reference image: square default, matching the model's native resolution.
+            width = height = 1024
 
         generator = None
         if seed is not None:
             generator = torch.Generator(device="cpu").manual_seed(seed)
 
+        pipe_kwargs = {}
+        if images:
+            pipe_kwargs["image"] = images
         result = self.pipeline(
-            image=images,
+            **pipe_kwargs,
             prompt_embeds=prompt_embeds.to(self.device),
             width=width,
             height=height,
@@ -187,6 +212,9 @@ class FluxImageEditor:
             guidance_scale=guidance_scale,
             generator=generator,
         ).images[0]
+
+        if size is not None and result.size != tuple(size):
+            result = result.resize(tuple(size), Image.LANCZOS)
 
         if output_path is not None:
             output_path = Path(output_path)
@@ -206,6 +234,11 @@ class FluxImageEditor:
         if isinstance(image, Image.Image):
             return image.convert("RGB")
         return Image.open(image).convert("RGB")
+
+    @classmethod
+    def _round_up(cls, value: int) -> int:
+        """Round a side length up to the next multiple of 16 (required by the model)."""
+        return -(-value // cls.MULTIPLE) * cls.MULTIPLE
 
     @classmethod
     def _output_size(cls, image: Image.Image, max_side: int) -> tuple[int, int]:

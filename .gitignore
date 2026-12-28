@@ -224,3 +224,6 @@ __marimo__/
 
 # Generated results
 output/
+
+# Local scripts
+local-scripts/
