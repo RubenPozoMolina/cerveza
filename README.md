@@ -10,6 +10,8 @@ Image editing with [`black-forest-labs/FLUX.2-dev`](https://huggingface.co/black
 - `src/video_generator.py`: `VideoGenerator` class (video from a source image to a target image with Wan2.2).
 - `scripts/monk_transition.py`: example that first creates a start and an end image (`output/monk_start.png`, `output/monk_end.png`) from `input/normalized/monk.png` with FLUX.2, then generates `output/monk_transition.mp4` between them.
 - `scripts/generate_video.py`: renders every shot of `input/screenplay.json` into a clip.
+- `src/ltx_video_generator.py`: `LtxVideoGenerator` class (same idea as `VideoGenerator`, with LTX-2 instead of Wan2.2).
+- `scripts/ltx_test.py`: renders shots of the screenplay with LTX-2, reusing the frames in `output/clips/`, to compare them with Wan2.2.
 - `input/style.md`: the visual style guide (markdown) that feeds every prompt.
 - `src/style_guide.py`: `StyleGuide` class, parses `input/style.md` into prompt fragments.
 - `src/media.py`: `concat_videos()`, joins the clips with ffmpeg and muxes the audio track.
@@ -247,5 +249,69 @@ memory). The video prompt and the Wan negative prompt already ask for a sharp fa
 To redo a shot: `python scripts/generate_video.py --shots 1.5 --regenerate --regenerate-clips --steps 40`.
 The test mode (9 frames, 4 steps) always looks blurry.
 
+Nobody speaks in the clips (the film is set to a song that is added afterwards). A start or end frame
+with a slightly open mouth makes Wan2.2 move the lips as if the character were talking, which makes no
+sense for a character who is alone (it happened to the monk in shot 1.2). The video prompt therefore
+ends with `SILENCE_HINT` (`scripts/generate_video.py`), which asks for a closed mouth and for
+expression through the eyes, the eyebrows, the head, the hands and the body, and
+`DEFAULT_NEGATIVE_PROMPT` (`src/video_generator.py`) rejects talking, singing and moving lips. To
+render a clip again with these prompts, reusing its frames, run the script of your choice from
+`local-scripts/` (that folder is ignored by git), for example one that calls
+`python scripts/generate_video.py --shots 1.2 --skip-frames --regenerate-clips --steps 40`; try
+another `--seed` if the mouth still moves.
+
 `src/media.py` holds `concat_videos()`, which joins the clips with ffmpeg (bundled with
 `imageio-ffmpeg`, no system install needed) and muxes the audio track when one is given.
+
+## Trying LTX-2 instead of Wan2.2
+
+If the motion of the Wan2.2 clips does not look natural, `LtxVideoGenerator` renders the same
+shots with [LTX-2](https://huggingface.co/Lightricks/LTX-2) (19B, distilled checkpoint
+[`rootonchair/LTX-2-19b-distilled`](https://huggingface.co/rootonchair/LTX-2-19b-distilled), in
+`diffusers` format). Like Wan2.2 it receives a first and a last frame and a text prompt, so the
+frames you already approved in `output/clips/` are reused and **only the video model changes**.
+The Wan2.2 clips are never touched: the LTX-2 clips go to `output/ltx/`.
+
+```bash
+python scripts/ltx_test.py                    # shot 1.1 (an establishing shot, no character)
+python scripts/ltx_test.py --shots 1.5        # a shot with a character
+python scripts/ltx_test.py --shots 1.5 --seed 123 --regenerate
+python scripts/ltx_test.py --no-upscale       # quick run: half resolution, no refinement stage
+```
+
+The frames `scene<id>_shot<id>_start.png` and `..._end.png` must already exist (create them with
+`python scripts/generate_video.py --shots 1.5 --images-only`). The script prints the prompt, the
+time and how far the first and last video frames are from your images (0-255, lower is closer).
+
+Requirements and costs, measured on this machine (NVIDIA GB10, unified memory):
+
+- Disk: the model repository weighs about **87 GB** (transformer 36 GB, Gemma 3 text encoder 46 GB).
+- Extra dependency: `av` (in `requirements.txt`). LTX-2 was tested with `diffusers` 0.43.0, `transformers` 5.27.1 and `av` 19.1.0; older `diffusers` versions may not include `LTX2ConditionPipeline`.
+- As with the other models, the text encoder is loaded only to encode the prompt and freed before the transformer is loaded.
+- Output: 24 fps and 1024x1280 for a 4:5 frame (two stages: 8 steps at half resolution, a 2x latent upsampler, then 3 refinement steps). Wan2.2 gives 16 fps and about 560x704.
+- Time: about 7 min for a 5 s shot (121 frames) at full size, about 2.5 min for 97 frames with `--no-upscale`.
+- The distilled checkpoint has no negative prompt and no guidance: the prompt only says what you want. The `negative` section of the style guide is therefore not used; the other sections of `input/style.md` are. `--no-style` leaves the style guide out of the prompt (in a single test with seed 42 on shot 1.1 it did not help).
+- The number of frames is always of the form 8k + 1; it is derived from `duration_seconds` unless you pass `--frames`.
+
+What we saw when comparing both models (a single test, so judge it by eye):
+
+- Shot 1.5 (the monk): LTX-2 spreads the action over the whole shot (he looks down, turns and looks up), while Wan2.2 keeps him almost still during the first half and makes the whole change of pose in the second half.
+- The result depends on the seed. In shot 1.1 seeds 42 and 7 darkened or burned out the image halfway through the clip, and seed 123 stayed stable. Try several seeds with `--seed` and keep the best clip.
+- The last half second is not smooth: the clip approaches the end image and then jumps to it (with one defective frame just before), and stays still until the end. In shot 1.5 this happens around frames 106-108 of 121. If the start and end images differ in color or lighting (for example the green glow on the ground and on the robe in the start frame of shot 1.5), the jump is more visible. Keep both images as close as possible in color and background, or cut the last half second when assembling the film.
+- In shot 1.5 the robe looks green during most of the clip, because the start frame has the green glow on it; Wan2.2 darkens it gradually.
+
+Usage from code:
+
+```python
+from src.ltx_video_generator import LtxVideoGenerator
+
+generator = LtxVideoGenerator()
+generator.generate(
+    first_image="output/clips/scene1_shot5_start.png",
+    last_image="output/clips/scene1_shot5_end.png",
+    prompt="The monk turns slowly in place and looks up at the sky.",
+    output_path="output/ltx/scene1_shot5.mp4",
+    num_frames=121,
+    seed=123,
+)
+```

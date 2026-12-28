@@ -11,6 +11,7 @@ DEFAULT_NEGATIVE_PROMPT = (
     "static, motionless, still image, blurry, low quality, worst quality, jpeg artifacts, "
     "blurry face, blurred hands, smeared face, smudged face, out of focus, motion blur, "
     "fused fingers, melted hands, "
+    "talking, speaking, singing, shouting, yawning, open mouth, moving lips, lip movement, lip sync, "
     "ghosting, double exposure, transparent, translucent, cross-fade, dissolve, morphing, "
     "woman, female, feminine, girl, long hair, dress, green robe, "
     "pants, trousers, leggings, jeans, split legs, visible legs, "

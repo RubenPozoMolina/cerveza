@@ -9,3 +9,4 @@ pillow>=10.0
 ftfy>=6.1
 imageio>=2.30
 imageio-ffmpeg>=0.4
+av>=14.0

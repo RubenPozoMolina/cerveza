@@ -63,6 +63,14 @@ DEFAULT_HEIGHT = 1350
 # "negative" are required; the rest can be omitted. The loader explains which is missing.
 STYLE_SECTIONS = ("base style", "negative", "color palette", "lighting", "camera")
 
+# Nobody speaks in the clips (the film is set to a song added afterwards). Without this line
+# Wan2.2 moves the lips of any character whose mouth is slightly open in the start or end frame.
+SILENCE_HINT = (
+    "The character is completely silent: his mouth stays closed with the lips pressed together "
+    "and does not move, he never talks, speaks or sings. He expresses himself only with his "
+    "eyes, his eyebrows, his head, his hands and his body."
+)
+
 
 def establishing_hint(scene: dict) -> str:
     """Describe the EMPTY place of an establishing shot, affirmatively.
@@ -215,8 +223,10 @@ def video_prompt(scene: dict, shot: dict) -> str:
     parts.append(
         "Every character is always solid, opaque and sharp, a single body at all times: no "
         "ghosting, no double exposure, no cross-dissolve. The face and the hands stay in "
-        "focus and clearly detailed in every frame, with defined eyes, nose, mouth and "
-        "fingers, never smeared or blurred. Subtle, realistic motion: "
+        "focus and clearly detailed in every frame, with defined eyes, nose and "
+        "fingers, never smeared or blurred. "
+        + SILENCE_HINT
+        + " Subtle, realistic motion: "
         f"{ambient_motion(scene)}, cloth swaying, blinking eyes. " + STYLE_GUIDE.fragment("negative")
     )
     return "".join(parts)
