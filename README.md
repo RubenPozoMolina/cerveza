@@ -11,7 +11,7 @@ Image editing with [`black-forest-labs/FLUX.2-dev`](https://huggingface.co/black
 - `scripts/monk_transition.py`: example that first creates a start and an end image (`output/monk_start.png`, `output/monk_end.png`) from `input/normalized/monk.png` with FLUX.2, then generates `output/monk_transition.mp4` between them.
 - `scripts/generate_video.py`: renders every shot of `input/screenplay.json` into a clip.
 - `src/ltx_video_generator.py`: `LtxVideoGenerator` class (same idea as `VideoGenerator`, with LTX-2 instead of Wan2.2).
-- `scripts/ltx_test.py`: renders shots of the screenplay with LTX-2, reusing the frames in `output/clips/`, to compare them with Wan2.2.
+- `scripts/ltx_test.py`: renders shots of the screenplay with LTX-2, reusing the frames in `output/clips/`, to compare them with Wan2.2. Every execution writes to its own numbered folder, `output/ltx/run_NNNN/`.
 - `input/style.md`: the visual style guide (markdown) that feeds every prompt.
 - `src/style_guide.py`: `StyleGuide` class, parses `input/style.md` into prompt fragments.
 - `src/media.py`: `concat_videos()`, joins the clips with ffmpeg and muxes the audio track.
@@ -147,12 +147,14 @@ generator.generate(
 
 Main parameters of `VideoGenerator.generate`: `first_image`, `last_image`, `prompt`, `output_path`, `negative_prompt`, `num_frames` (81, adjusted to 4k + 1; about 5 s), `fps` (16), `num_inference_steps` (40), `guidance_scale` (3.5), `seed` and `max_area` (480x832 pixels). The frame size follows the aspect ratio of `first_image`, and the last image is resized to match.
 
-A 9-frame / 4-step test takes about 1 minute and each step costs about 5.6 s; the cost grows with the number of frames, so a full 81-frame video takes much longer.
+The cost grows with the number of frames, so a full 81-frame video takes much longer than a quick 9-frame / 4-step test.
 
 ## Video from the screenplay
 
 `input/screenplay.json` describes the whole film (scenes → shots, with camera, action, emotion
-and duration). `scripts/generate_video.py` renders it with the same recipe that works well in
+and duration). The scenes follow the lyrics of the song (`input/cerveza.txt`), and the durations of
+all the shots add up to the length of `input/Cerveza.mp3` (about 197 s), so the final video fits the
+audio. `scripts/generate_video.py` renders it with the same recipe that works well in
 `scripts/monk_transition.py`: a start frame generated with FLUX.2 from the normalized character
 sheet, an end frame produced by *editing that start frame* (so the character design never drifts
 between shots), and the clip generated with Wan2.2 I2V between both frames.
@@ -272,10 +274,12 @@ shots with [LTX-2](https://huggingface.co/Lightricks/LTX-2) (19B, distilled chec
 frames you already approved in `output/clips/` are reused and **only the video model changes**.
 The Wan2.2 clips are never touched: the LTX-2 clips go to `output/ltx/`.
 
+Every execution of the script creates a new numbered folder, `output/ltx/run_0001/`, `output/ltx/run_0002/`, and so on, and saves all its clips there. The folder with the highest number holds the latest output, and earlier runs are never overwritten. The script prints the folder it uses.
+
 ```bash
 python scripts/ltx_test.py                    # shot 1.1 (an establishing shot, no character)
 python scripts/ltx_test.py --shots 1.5        # a shot with a character
-python scripts/ltx_test.py --shots 1.5 --seed 123 --regenerate
+python scripts/ltx_test.py --shots 1.5 --seed 123    # a new run folder, the previous ones stay
 python scripts/ltx_test.py --no-upscale       # quick run: half resolution, no refinement stage
 ```
 
@@ -283,13 +287,12 @@ The frames `scene<id>_shot<id>_start.png` and `..._end.png` must already exist (
 `python scripts/generate_video.py --shots 1.5 --images-only`). The script prints the prompt, the
 time and how far the first and last video frames are from your images (0-255, lower is closer).
 
-Requirements and costs, measured on this machine (NVIDIA GB10, unified memory):
+Requirements and costs:
 
 - Disk: the model repository weighs about **87 GB** (transformer 36 GB, Gemma 3 text encoder 46 GB).
 - Extra dependency: `av` (in `requirements.txt`). LTX-2 was tested with `diffusers` 0.43.0, `transformers` 5.27.1 and `av` 19.1.0; older `diffusers` versions may not include `LTX2ConditionPipeline`.
 - As with the other models, the text encoder is loaded only to encode the prompt and freed before the transformer is loaded.
 - Output: 24 fps and 1024x1280 for a 4:5 frame (two stages: 8 steps at half resolution, a 2x latent upsampler, then 3 refinement steps). Wan2.2 gives 16 fps and about 560x704.
-- Time: about 7 min for a 5 s shot (121 frames) at full size, about 2.5 min for 97 frames with `--no-upscale`.
 - The distilled checkpoint has no negative prompt and no guidance: the prompt only says what you want. The `negative` section of the style guide is therefore not used; the other sections of `input/style.md` are. `--no-style` leaves the style guide out of the prompt (in a single test with seed 42 on shot 1.1 it did not help).
 - The number of frames is always of the form 8k + 1; it is derived from `duration_seconds` unless you pass `--frames`.
 

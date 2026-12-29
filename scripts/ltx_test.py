@@ -2,8 +2,9 @@
 
 It reuses the start and end frames that `scripts/generate_video.py` already created in
 `output/clips/` (`scene<id>_shot<id>_start.png` and `..._end.png`), so the only thing that changes
-with respect to the Wan2.2 clip is the video model. The clips are saved in `output/ltx/`, and the
-Wan2.2 clips are never touched.
+with respect to the Wan2.2 clip is the video model. Every execution saves its clips in a new
+numbered folder, `output/ltx/run_0001/`, `run_0002/`, ...: the folder with the highest number holds
+the latest output. Earlier runs and the Wan2.2 clips are never touched.
 
 LTX-2 is driven by a flowing description of what happens, in the present tense. The distilled
 checkpoint has no negative prompt, so the `negative` section of the style guide is left out and
@@ -32,7 +33,7 @@ sys.path.insert(0, str(ROOT))
 
 from PIL import Image, ImageChops, ImageStat  # noqa: E402
 
-from scripts.common import STYLE_GUIDE, load_screenplay  # noqa: E402
+from scripts.common import STYLE_GUIDE, load_screenplay, next_run_dir  # noqa: E402
 from scripts.generate_video import ambient_motion, character_block, select_shots  # noqa: E402
 from src.ltx_video_generator import LtxVideoGenerator  # noqa: E402
 
@@ -96,7 +97,11 @@ def main():
         default=str(ROOT / "output" / "clips"),
         help="folder with the start and end frames created by scripts/generate_video.py",
     )
-    parser.add_argument("--output-dir", default=str(ROOT / "output" / "ltx"))
+    parser.add_argument(
+        "--output-dir",
+        default=str(ROOT / "output" / "ltx"),
+        help="folder where the numbered run folders (run_0001, run_0002, ...) are created",
+    )
     parser.add_argument("--frames", type=int, default=0, help="override the frames per shot (8k + 1)")
     parser.add_argument("--fps", type=int, default=FPS)
     parser.add_argument("--seed", type=int, default=42)
@@ -117,7 +122,6 @@ def main():
         action="store_true",
         help="leave the style guide out of the prompt (the frames already carry the look)",
     )
-    parser.add_argument("--regenerate", action="store_true", help="render the clips again even if they exist")
     args = parser.parse_args()
 
     screenplay = load_screenplay(args.screenplay)
@@ -126,8 +130,6 @@ def main():
         raise SystemExit("No shot selected")
 
     frames_dir = Path(args.frames_dir)
-    output_dir = Path(args.output_dir)
-    output_dir.mkdir(parents=True, exist_ok=True)
 
     jobs = []
     for scene, shot in shots:
@@ -142,12 +144,13 @@ def main():
             )
         jobs.append((scene, shot, label, start_frame, end_frame))
 
+    # Created only after the frames are checked, so a wrong command leaves no empty run behind.
+    run_dir = next_run_dir(args.output_dir)
+    print(f"Run folder: {run_dir}")
+
     generator = LtxVideoGenerator()
     for scene, shot, label, start_frame, end_frame in jobs:
-        clip = output_dir / f"{label}.mp4"
-        if clip.exists() and not args.regenerate:
-            print(f"{clip} already exists, skipping (use --regenerate to render it again)")
-            continue
+        clip = run_dir / f"{label}.mp4"
         prompt = ltx_prompt(scene, shot, with_style=not args.no_style)
         num_frames = args.frames or frames_for_duration(shot["duration_seconds"], args.fps)
         print(f"\n=== Clip {label} ({num_frames} frames at {args.fps} fps)")

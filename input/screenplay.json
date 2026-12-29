@@ -156,6 +156,683 @@
           "duration_seconds": 5
         }
       ]
+    },
+    {
+      "id": 3,
+      "title": "First sips",
+      "summary": "The troll bartender ushers the monk into the warm, crowded tavern. The monk takes his first sip of beer, then the bartender lines up a blonde, a wheat and a dark beer on the bar, the band starts to play and the monk empties the dark one without stopping to breathe.",
+      "location": {
+        "name": "The Troll Tavern, inside",
+        "description": "The warm, crowded main hall of the Troll Tavern, built inside the hollow of a giant tree: crooked wooden beams and thick roots curving along the ceiling, a huge stone fireplace crackling at the back, a long wooden bar with rows of wooden tankards and barrels behind it, a small wooden stage in one corner for the band, rough wooden tables and benches, hanging iron lanterns and a few green fireflies drifting in the air.",
+        "lighting": "Warm amber and orange firelight and lantern light, with soft deep blue-green shadows in the corners and a gentle green glow from the fireflies. It is indoors, so there is no moonlight.",
+        "time_of_day": "night",
+        "empty_scene": "a completely empty tavern hall: the long wooden bar with its tankards, the barrels, the rough wooden tables and benches, the small stage, the fireplace and the hanging lanterns",
+        "ambient_motion": "firelight flickering on the wooden walls, lantern flames swaying and sparks rising from the fireplace"
+      },
+      "characters": [
+        {
+          "name": "Monk",
+          "image": "input/normalized/monk.png",
+          "role": "protagonist",
+          "appearance": "The monk is an adult MAN: a gaunt, elongated, clean-shaven male face with no beard and no mustache, a bald head with thin gray hair on the sides only, a flat masculine chest and a long thin neck. He wears a plain BLACK hooded monk robe (a long cassock, one single garment) with a draped cowl around the shoulders, falling in one piece all the way down to his ankles and covering his legs completely, a brown leather belt and sandals, and carries a holy book and a red rosary. The robe stays black, it is never green. He NEVER wears pants, trousers or leggings: his legs are always hidden under the long skirt of the robe, and only his sandaled feet show below the hem.",
+          "state": "Relieved and delighted, drinking his first beer."
+        },
+        {
+          "name": "Bartender",
+          "image": "input/normalized/bartender.png",
+          "role": "supporting",
+          "appearance": "The bartender is a hulking green-skinned TROLL, twice as tall and three times as wide as the monk, with heavy tusks, a scarred face, a brown braided beard and a few tufts of hair, wearing massive spiked gray plate armor decorated with skulls, a fur loincloth with chains, and carrying a big wooden barrel tankard with metal bands.",
+          "state": "Jovial and generous, serving beer after beer."
+        },
+        {
+          "name": "Axel",
+          "image": "input/normalized/axel.png",
+          "role": "supporting",
+          "appearance": "Axel is a stocky, very robust, heavily muscular TROLL drummer with dark gray-green skin, two small horns on the forehead, pointed ears, small tusks, short messy dark hair, a short full dark beard and glowing yellow eyes, with heavily tattooed arms, wearing a sleeveless black t-shirt with a small skull, dark baggy shorts and sneakers.",
+          "state": "Wild and joyful, hitting the drums as hard as he can."
+        },
+        {
+          "name": "Saul",
+          "image": "input/normalized/saul.png",
+          "role": "supporting",
+          "appearance": "Saul is a lean TROLL lead guitarist with gray-green skin, two small horns on the forehead, pointed ears, glowing yellow eyes, a long black ponytail decorated with small bones, a long black coat over a band t-shirt, gray pants and sneakers.",
+          "state": "Intense and cocky, ripping a fast guitar riff."
+        }
+      ],
+      "mood": "Warm, welcoming and funny, with the energy of the band rising.",
+      "shots": [
+        {
+          "id": 1,
+          "description": "The monk steps through the tavern door and the huge troll bartender follows him in, waving a thick arm toward the warm, crowded hall. The monk stops in the middle of the room and looks around with wonder.",
+          "camera": "Wide shot from inside the tavern looking at the door, slow push-in",
+          "characters": ["Monk", "Bartender"],
+          "action": "Walks in through the door and stops, looking around the hall.",
+          "end_pose": "The monk stands inside the room facing three quarters toward the camera, his head turned up and around, his eyes wide, the book held against his chest with one arm, while the troll bartender stands behind him at the door with one big arm stretched out toward the hall.",
+          "emotion": "Wonder and relief",
+          "duration_seconds": 4
+        },
+        {
+          "id": 2,
+          "description": "The monk climbs onto a tall stool in front of the long wooden bar and the bartender slides a wooden tankard of beer toward him. The monk takes it with both hands and drinks a first small sip with his eyes closed.",
+          "camera": "Medium shot from the front of the bar, slow push-in",
+          "characters": ["Monk", "Bartender"],
+          "action": "Takes the tankard and drinks a first small sip.",
+          "end_pose": "The monk sits on the stool holding the tankard in both hands at chin height, his eyes closed, a little foam on his upper lip and a blissful smile, while the troll bartender behind the bar leans on his big elbows and watches him with a toothy grin.",
+          "emotion": "Bliss and relief",
+          "duration_seconds": 4
+        },
+        {
+          "id": 3,
+          "description": "Behind the bar the bartender sets down three drinks in a row in front of the monk: a golden blonde beer, a cloudy wheat beer in a tall glass and a dark beer without foam, next to a small glass of whiskey and a plate of snacks. The monk looks at all of them with wide eyes.",
+          "camera": "Medium wide shot, slow dolly toward the bar",
+          "characters": ["Monk", "Bartender"],
+          "action": "The bartender lines up the drinks on the bar while the monk watches.",
+          "end_pose": "The troll bartender stands behind the bar with both big hands spread out over the row of three drinks, grinning, while the monk sits on his stool leaning forward with his eyes wide and both hands on the bar, a delighted smile on his face.",
+          "emotion": "Amazed and eager",
+          "duration_seconds": 5
+        },
+        {
+          "id": 4,
+          "description": "Close-up of the bar counter: a golden beer, a cloudy wheat beer, a dark beer without foam, a small glass of amber whiskey and a plate of snacks, with the firelight shining through the glasses.",
+          "camera": "Close-up, slow lateral slide along the row of drinks",
+          "characters": [],
+          "duration_seconds": 4
+        },
+        {
+          "id": 5,
+          "description": "On the small stage in the corner, the troll drummer lifts his sticks and starts the beat, hitting the drums hard with a wild grin while sparks and green fireflies jump around the kit.",
+          "camera": "Medium shot of the stage, slight handheld shake, quick push-in",
+          "characters": ["Axel"],
+          "action": "Plays the drums energetically.",
+          "end_pose": "He leans forward over the drum kit with one drumstick raised high above his head and the other striking the snare, his head thrown back and a wide fierce grin showing his small tusks, his tattooed arms flexed.",
+          "emotion": "Wild and joyful",
+          "duration_seconds": 5
+        },
+        {
+          "id": 6,
+          "description": "Next to the drums, the lean troll lead guitarist rips a fast riff, his long ponytail with small bones whipping through the air.",
+          "camera": "Medium shot from a low angle, gentle orbit",
+          "characters": ["Saul"],
+          "action": "Plays a guitar riff while headbanging.",
+          "end_pose": "He stands with his legs apart, the guitar neck pointing up and to the side, his fingers on the frets, his head tilted back with the ponytail flying out behind him and his glowing yellow eyes half closed.",
+          "emotion": "Intense and cocky",
+          "duration_seconds": 4
+        },
+        {
+          "id": 7,
+          "description": "The monk grabs the dark beer with both hands and empties it in one go without stopping to breathe, his head tilted far back, while the bartender watches, impressed. The empty tankard comes down on the bar.",
+          "camera": "Medium close-up, slow push-in",
+          "characters": ["Monk", "Bartender"],
+          "action": "Drinks the whole dark beer in one go.",
+          "end_pose": "The monk has put the empty tankard down on the bar with both hands, his cheeks flushed, his eyes wide and shining and a proud grin on his face, a little foam on his upper lip, while the troll bartender behind the bar gives him an approving nod.",
+          "emotion": "Proud and astonished",
+          "duration_seconds": 5
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "A pint and a shot",
+      "summary": "The monk drops a shot of whiskey into his pint, gets happily dizzy and asks for another round. Two big trolls spot him, wave him over to their table and hug him so he is not sad any more, and the bartender brings him a fresh tankard.",
+      "location": {
+        "name": "The Troll Tavern, inside",
+        "description": "The warm, crowded main hall of the Troll Tavern, built inside the hollow of a giant tree: crooked wooden beams and thick roots curving along the ceiling, a huge stone fireplace crackling at the back, a long wooden bar with rows of wooden tankards and barrels behind it, a small wooden stage in one corner for the band, rough wooden tables and benches, hanging iron lanterns and a few green fireflies drifting in the air.",
+        "lighting": "Warm amber and orange firelight and lantern light, with soft deep blue-green shadows in the corners and a gentle green glow from the fireflies. It is indoors, so there is no moonlight.",
+        "time_of_day": "night",
+        "empty_scene": "a completely empty tavern hall: the long wooden bar with its tankards, the barrels, the rough wooden tables and benches, the small stage, the fireplace and the hanging lanterns",
+        "ambient_motion": "firelight flickering on the wooden walls, lantern flames swaying and sparks rising from the fireplace"
+      },
+      "characters": [
+        {
+          "name": "Monk",
+          "image": "input/normalized/monk.png",
+          "role": "protagonist",
+          "appearance": "The monk is an adult MAN: a gaunt, elongated, clean-shaven male face with no beard and no mustache, a bald head with thin gray hair on the sides only, a flat masculine chest and a long thin neck. He wears a plain BLACK hooded monk robe (a long cassock, one single garment) with a draped cowl around the shoulders, falling in one piece all the way down to his ankles and covering his legs completely, a brown leather belt and sandals, and carries a holy book and a red rosary. The robe stays black, it is never green. He NEVER wears pants, trousers or leggings: his legs are always hidden under the long skirt of the robe, and only his sandaled feet show below the hem.",
+          "state": "Tipsy, happy and no longer sad."
+        },
+        {
+          "name": "Bartender",
+          "image": "input/normalized/bartender.png",
+          "role": "supporting",
+          "appearance": "The bartender is a hulking green-skinned TROLL, twice as tall and three times as wide as the monk, with heavy tusks, a scarred face, a brown braided beard and a few tufts of hair, wearing massive spiked gray plate armor decorated with skulls, a fur loincloth with chains, and carrying a big wooden barrel tankard with metal bands.",
+          "state": "Jovial, keeping the tankards coming."
+        },
+        {
+          "name": "Prima",
+          "image": "input/normalized/prima.png",
+          "role": "supporting",
+          "appearance": "Prima is a very robust, stocky, broad-shouldered, barrel-chested TROLL with gray-green skin, pointed ears, round glasses, short dark hair, a thick full dark beard and small tusks, wearing a gray t-shirt and blue jeans.",
+          "state": "Warm and protective, a big friendly bear."
+        },
+        {
+          "name": "Rubo",
+          "image": "input/normalized/rubo.png",
+          "role": "supporting",
+          "appearance": "Rubo is a muscular green-skinned TROLL with pointed ears, tusks, an orange beanie, a short white beard, a black sleeveless puffer vest, brown work pants and boots, holding a spiked mace.",
+          "state": "Friendly and welcoming."
+        }
+      ],
+      "mood": "Cheerful, a little dizzy and tender.",
+      "shots": [
+        {
+          "id": 1,
+          "description": "Close-up of the monk dropping a small glass of amber whiskey into his pint of beer. The drink splashes and bubbles.",
+          "camera": "Close-up, slow push-in on the tankard",
+          "characters": ["Monk"],
+          "action": "Drops the little glass of whiskey into the beer and watches the splash.",
+          "end_pose": "He holds his tankard in both hands in front of his face with a small splash of foam rising from it, his eyebrows raised and his eyes wide with curiosity and a mischievous smirk on his lips.",
+          "emotion": "Mischievous and curious",
+          "duration_seconds": 4
+        },
+        {
+          "id": 2,
+          "description": "The monk drinks the pint and his face slowly changes: rosy cheeks, droopy happy eyes and a goofy grin, while soft green fireflies start to circle around his head.",
+          "camera": "Close-up of the face, slow gentle push-in",
+          "characters": ["Monk"],
+          "action": "Drinks and starts to feel dizzy and happy.",
+          "end_pose": "His head is tilted to one side, his cheeks are bright pink, his eyes are half closed and a little crossed, a silly blissful smile on his face and a small green firefly light circling above his bald head.",
+          "emotion": "Dizzy and happy",
+          "duration_seconds": 4
+        },
+        {
+          "id": 3,
+          "description": "The monk finishes the pint, bangs the empty tankard on the bar and holds it up asking for another one, while the huge bartender grins broadly, his shoulders shaking with amusement.",
+          "camera": "Medium shot from the side, slight handheld shake",
+          "characters": ["Monk", "Bartender"],
+          "action": "Bangs the tankard on the bar and asks for another round.",
+          "end_pose": "The monk sits on the stool with his arm stretched high holding the empty tankard up toward the bartender, his body leaning to one side as if about to tip over and a happy wobbly smile, while the troll bartender reaches down with a big hand to take the tankard, grinning.",
+          "emotion": "Cheerful and tipsy",
+          "duration_seconds": 4
+        },
+        {
+          "id": 4,
+          "description": "The monk, a little unsteady, tries to stand up from his stool. He sways from side to side while the red rosary swings in his hand like a pendulum.",
+          "camera": "Medium shot, slow orbit",
+          "characters": ["Monk"],
+          "action": "Sways from side to side with the rosary swinging.",
+          "end_pose": "He stands wobbling with his feet apart and his body leaning to one side, one arm stretched out to keep his balance and the red rosary swinging from the other hand, his eyes half closed with a goofy smile.",
+          "emotion": "Tipsy and carefree",
+          "duration_seconds": 4
+        },
+        {
+          "id": 5,
+          "description": "At a big wooden table, the robust troll with round glasses and the troll with the orange beanie have noticed the monk and wave him over with big friendly arms, patting the empty bench between them.",
+          "camera": "Medium wide shot, slow push-in",
+          "characters": ["Prima", "Rubo"],
+          "action": "Wave at the monk and pat the bench between them.",
+          "end_pose": "Prima holds one huge arm stretched out toward the viewer with the palm open in a welcoming wave, and Rubo, next to him, pats the empty bench between them with one hand while holding his spiked mace in the other, both grinning with their tusks showing.",
+          "emotion": "Friendly and welcoming",
+          "duration_seconds": 4
+        },
+        {
+          "id": 6,
+          "description": "The monk plops down on the bench between the two big trolls. Prima throws a huge arm around his shoulders while Rubo pats his back.",
+          "camera": "Medium shot, slow push-in on the three of them",
+          "characters": ["Monk", "Prima", "Rubo"],
+          "action": "Sits down between them and gets hugged.",
+          "end_pose": "The monk sits squeezed between the two trolls, small and smiling, with Prima's huge arm around his shoulders and Rubo's hand patting his back, the three of them looking toward the camera, grinning.",
+          "emotion": "Cozy and happy",
+          "duration_seconds": 4
+        },
+        {
+          "id": 7,
+          "description": "Close-up: the monk's eyes are shiny and a tear runs down his cheek. Prima gently wipes it away with a huge thick finger and gives him a kind nod.",
+          "camera": "Close-up, slow push-in",
+          "characters": ["Monk", "Prima"],
+          "action": "Prima wipes a tear from the monk's cheek.",
+          "end_pose": "The monk smiles with shiny eyes and flushed cheeks, looking up at Prima, who holds a thick finger near the monk's cheek and nods kindly with a gentle grin.",
+          "emotion": "Comforted and moved",
+          "duration_seconds": 4
+        },
+        {
+          "id": 8,
+          "description": "The bartender arrives at the table holding a big fresh tankard and puts it in front of the monk with a flourish. The monk grabs it with both hands, beaming.",
+          "camera": "Medium shot from a low angle, slow push-in",
+          "characters": ["Monk", "Bartender"],
+          "action": "Puts the fresh tankard on the table in front of the monk.",
+          "end_pose": "The troll bartender leans forward with one arm still extended after placing the big tankard on the table, grinning, while the monk holds the tankard with both hands in front of his chest, beaming with a wide smile.",
+          "emotion": "Grateful and delighted",
+          "duration_seconds": 4
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "The band takes over",
+      "summary": "The tavern band plays at full speed and the whole hall starts to dance: the bassist and the violinist play their lines, the monk climbs onto a table to dance, and the bartender juggles tankards behind the bar.",
+      "location": {
+        "name": "The Troll Tavern, inside",
+        "description": "The warm, crowded main hall of the Troll Tavern, built inside the hollow of a giant tree: crooked wooden beams and thick roots curving along the ceiling, a huge stone fireplace crackling at the back, a long wooden bar with rows of wooden tankards and barrels behind it, a small wooden stage in one corner for the band, rough wooden tables and benches, hanging iron lanterns and a few green fireflies drifting in the air.",
+        "lighting": "Warm amber and orange firelight and lantern light, with soft deep blue-green shadows in the corners and a gentle green glow from the fireflies. It is indoors, so there is no moonlight.",
+        "time_of_day": "night",
+        "empty_scene": "a completely empty tavern hall: the long wooden bar with its tankards, the barrels, the rough wooden tables and benches, the small stage, the fireplace and the hanging lanterns",
+        "ambient_motion": "firelight flickering on the wooden walls, lantern flames swaying and sparks rising from the fireplace"
+      },
+      "characters": [
+        {
+          "name": "Monk",
+          "image": "input/normalized/monk.png",
+          "role": "protagonist",
+          "appearance": "The monk is an adult MAN: a gaunt, elongated, clean-shaven male face with no beard and no mustache, a bald head with thin gray hair on the sides only, a flat masculine chest and a long thin neck. He wears a plain BLACK hooded monk robe (a long cassock, one single garment) with a draped cowl around the shoulders, falling in one piece all the way down to his ankles and covering his legs completely, a brown leather belt and sandals, and carries a holy book and a red rosary. The robe stays black, it is never green. He NEVER wears pants, trousers or leggings: his legs are always hidden under the long skirt of the robe, and only his sandaled feet show below the hem.",
+          "state": "Happy, tipsy and dancing."
+        },
+        {
+          "name": "Bartender",
+          "image": "input/normalized/bartender.png",
+          "role": "supporting",
+          "appearance": "The bartender is a hulking green-skinned TROLL, twice as tall and three times as wide as the monk, with heavy tusks, a scarred face, a brown braided beard and a few tufts of hair, wearing massive spiked gray plate armor decorated with skulls, a fur loincloth with chains, and carrying a big wooden barrel tankard with metal bands.",
+          "state": "Jovial, showing off behind the bar."
+        },
+        {
+          "name": "Axel",
+          "image": "input/normalized/axel.png",
+          "role": "supporting",
+          "appearance": "Axel is a stocky, very robust, heavily muscular TROLL drummer with dark gray-green skin, two small horns on the forehead, pointed ears, small tusks, short messy dark hair, a short full dark beard and glowing yellow eyes, with heavily tattooed arms, wearing a sleeveless black t-shirt with a small skull, dark baggy shorts and sneakers.",
+          "state": "Wild and joyful."
+        },
+        {
+          "name": "Saul",
+          "image": "input/normalized/saul.png",
+          "role": "supporting",
+          "appearance": "Saul is a lean TROLL lead guitarist with gray-green skin, two small horns on the forehead, pointed ears, glowing yellow eyes, a long black ponytail decorated with small bones, a long black coat over a band t-shirt, gray pants and sneakers.",
+          "state": "Intense and cocky."
+        },
+        {
+          "name": "Pedro",
+          "image": "input/normalized/pedro.png",
+          "role": "supporting",
+          "appearance": "Pedro is a green-skinned TROLL bassist with tusks, pointed ears, dark hair tied in a ponytail, a full dark beard, a ragged beige jacket over a black shirt, a dark ragged kilt and bare feet.",
+          "state": "Relaxed and in the groove."
+        },
+        {
+          "name": "Patricia",
+          "image": "input/normalized/patricia.png",
+          "role": "supporting",
+          "appearance": "Patricia is a slender, graceful FEMALE troll violinist with olive-green skin, long wavy black hair, pointed ears, small fangs, a sly smile and a delicate narrow feminine face with absolutely no beard and no facial hair, wearing black spiked leather armor with a corset and a long dark skirt.",
+          "state": "Sly and playful."
+        },
+        {
+          "name": "Prima",
+          "image": "input/normalized/prima.png",
+          "role": "supporting",
+          "appearance": "Prima is a very robust, stocky, broad-shouldered, barrel-chested TROLL with gray-green skin, pointed ears, round glasses, short dark hair, a thick full dark beard and small tusks, wearing a gray t-shirt and blue jeans.",
+          "state": "Friendly and festive."
+        },
+        {
+          "name": "Rubo",
+          "image": "input/normalized/rubo.png",
+          "role": "supporting",
+          "appearance": "Rubo is a muscular green-skinned TROLL with pointed ears, tusks, an orange beanie, a short white beard, a black sleeveless puffer vest, brown work pants and boots, holding a spiked mace.",
+          "state": "Friendly and festive."
+        }
+      ],
+      "mood": "Energetic, joyful and a bit chaotic.",
+      "shots": [
+        {
+          "id": 1,
+          "description": "The whole band plays together on the small stage: the drummer behind his kit, the lead guitarist and the bassist at the front and the violinist at the side, while sparks and green fireflies swirl around them.",
+          "camera": "Wide shot of the stage, slow push-in",
+          "characters": ["Axel", "Saul", "Pedro", "Patricia"],
+          "action": "The band plays at full speed.",
+          "end_pose": "The four band members stay in their places on the stage, each in a new playing pose: the drummer with both sticks raised, the guitarist leaning back with the guitar neck pointing up, the bassist bending his knees and swaying with his bass and the violinist swaying with her bow lifted in the air, all of them grinning.",
+          "emotion": "Energetic",
+          "duration_seconds": 5
+        },
+        {
+          "id": 2,
+          "description": "The troll bassist plucks a deep, bouncing bass line, barefoot, nodding his head to the beat.",
+          "camera": "Medium shot, slow orbit",
+          "characters": ["Pedro"],
+          "action": "Plays the bass and nods to the beat.",
+          "end_pose": "He is bent slightly forward with his bare feet apart and the bass held low, his right hand plucking the strings and his head tilted down and nodding, his dark ponytail swinging over his shoulder and a content smirk behind his thick beard.",
+          "emotion": "Relaxed and in the groove",
+          "duration_seconds": 4
+        },
+        {
+          "id": 3,
+          "description": "The monk climbs onto the table with a tankard in his hand and starts a clumsy dance, while Prima and Rubo clap around him.",
+          "camera": "Medium wide shot from a low angle, slow orbit",
+          "characters": ["Monk", "Prima", "Rubo"],
+          "action": "Dances on the table holding the tankard.",
+          "end_pose": "The monk stands on the table with one sandaled foot lifted under the hem of his long robe and one arm raised high holding the tankard up, the skirt of his robe swirling around his legs, his head thrown back with a huge grin, while Prima and Rubo stand on both sides of the table clapping their big hands above their heads.",
+          "emotion": "Carefree and joyful",
+          "duration_seconds": 5
+        },
+        {
+          "id": 4,
+          "description": "The slender troll violinist plays a fast, wild violin line, her long wavy black hair swaying with the bow and a sly smile on her lips.",
+          "camera": "Medium close-up, gentle orbit",
+          "characters": ["Patricia"],
+          "action": "Plays a fast violin line.",
+          "end_pose": "She stands with her chin resting on the violin and the bow drawn out wide to one side in a sweeping arm, her long wavy black hair flying, her eyes bright and a sly smile on her lips.",
+          "emotion": "Sly and playful",
+          "duration_seconds": 4
+        },
+        {
+          "id": 5,
+          "description": "Behind the bar the huge bartender dances to the music, juggling three wooden tankards in the air without spilling a drop.",
+          "camera": "Medium shot from behind the bar, slow push-in",
+          "characters": ["Bartender"],
+          "action": "Dances and juggles three tankards.",
+          "end_pose": "He stands with his knees bent in a little dance step, one huge arm lifted with a tankard caught at the top of the juggle and the other tankards flying above his head, grinning widely with his tusks showing.",
+          "emotion": "Jovial and proud",
+          "duration_seconds": 5
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "A toast to the beer",
+      "summary": "The druid lets the monk smell his hops, the bar shelves show beers of every kind, and trolls and humans sit at the same table because beer is good for everyone. The bartender climbs onto the bar and the whole tavern raises its tankards in a toast.",
+      "location": {
+        "name": "The Troll Tavern, inside",
+        "description": "The warm, crowded main hall of the Troll Tavern, built inside the hollow of a giant tree: crooked wooden beams and thick roots curving along the ceiling, a huge stone fireplace crackling at the back, a long wooden bar with rows of wooden tankards and barrels behind it, a small wooden stage in one corner for the band, rough wooden tables and benches, hanging iron lanterns and a few green fireflies drifting in the air.",
+        "lighting": "Warm amber and orange firelight and lantern light, with soft deep blue-green shadows in the corners and a gentle green glow from the fireflies. It is indoors, so there is no moonlight.",
+        "time_of_day": "night",
+        "empty_scene": "a completely empty tavern hall: the long wooden bar with its tankards, the barrels, the rough wooden tables and benches, the small stage, the fireplace and the hanging lanterns",
+        "ambient_motion": "firelight flickering on the wooden walls, lantern flames swaying and sparks rising from the fireplace"
+      },
+      "characters": [
+        {
+          "name": "Monk",
+          "image": "input/normalized/monk.png",
+          "role": "protagonist",
+          "appearance": "The monk is an adult MAN: a gaunt, elongated, clean-shaven male face with no beard and no mustache, a bald head with thin gray hair on the sides only, a flat masculine chest and a long thin neck. He wears a plain BLACK hooded monk robe (a long cassock, one single garment) with a draped cowl around the shoulders, falling in one piece all the way down to his ankles and covering his legs completely, a brown leather belt and sandals, and carries a holy book and a red rosary. The robe stays black, it is never green. He NEVER wears pants, trousers or leggings: his legs are always hidden under the long skirt of the robe, and only his sandaled feet show below the hem.",
+          "state": "Content, peaceful and part of the group."
+        },
+        {
+          "name": "Bartender",
+          "image": "input/normalized/bartender.png",
+          "role": "supporting",
+          "appearance": "The bartender is a hulking green-skinned TROLL, twice as tall and three times as wide as the monk, with heavy tusks, a scarred face, a brown braided beard and a few tufts of hair, wearing massive spiked gray plate armor decorated with skulls, a fur loincloth with chains, and carrying a big wooden barrel tankard with metal bands.",
+          "state": "Proud and festive, calling for a toast."
+        },
+        {
+          "name": "Druid",
+          "image": "input/normalized/druid.png",
+          "role": "supporting",
+          "appearance": "The druid is an elderly human MAN with long gray hair, a long white-gray beard, glowing red eyes, a wise stern face, normal round human ears and normal skin color, wearing a green tunic with studded leather armor and chains, and carrying a wooden basket full of hops.",
+          "state": "Wise and quietly amused."
+        },
+        {
+          "name": "Prima",
+          "image": "input/normalized/prima.png",
+          "role": "supporting",
+          "appearance": "Prima is a very robust, stocky, broad-shouldered, barrel-chested TROLL with gray-green skin, pointed ears, round glasses, short dark hair, a thick full dark beard and small tusks, wearing a gray t-shirt and blue jeans.",
+          "state": "Friendly and festive."
+        },
+        {
+          "name": "Rubo",
+          "image": "input/normalized/rubo.png",
+          "role": "supporting",
+          "appearance": "Rubo is a muscular green-skinned TROLL with pointed ears, tusks, an orange beanie, a short white beard, a black sleeveless puffer vest, brown work pants and boots, holding a spiked mace.",
+          "state": "Friendly and festive."
+        },
+        {
+          "name": "Axel",
+          "image": "input/normalized/axel.png",
+          "role": "supporting",
+          "appearance": "Axel is a stocky, very robust, heavily muscular TROLL drummer with dark gray-green skin, two small horns on the forehead, pointed ears, small tusks, short messy dark hair, a short full dark beard and glowing yellow eyes, with heavily tattooed arms, wearing a sleeveless black t-shirt with a small skull, dark baggy shorts and sneakers.",
+          "state": "Wild and joyful."
+        }
+      ],
+      "mood": "Warm, friendly and celebratory.",
+      "shots": [
+        {
+          "id": 1,
+          "description": "The old druid opens his basket of hops and holds a green hop cone up to the monk's nose. The monk sniffs it and his eyes light up.",
+          "camera": "Medium shot, slow push-in",
+          "characters": ["Druid", "Monk"],
+          "action": "Offers a hop cone to smell.",
+          "end_pose": "The druid holds a green hop cone between his fingers close to the monk's face with his other hand on the basket, a faint knowing smile on his stern face, while the monk leans in with closed eyes and a delighted face, sniffing it.",
+          "emotion": "Curious and delighted",
+          "duration_seconds": 4
+        },
+        {
+          "id": 2,
+          "description": "Close-up of a long shelf above the bar with many different beers side by side: a golden lager, a red amber ale, a cloudy wheat beer, a dark stout and a pale ale, each in its own kind of glass, glowing in the firelight.",
+          "camera": "Close-up, slow lateral slide along the shelf",
+          "characters": [],
+          "duration_seconds": 4
+        },
+        {
+          "id": 3,
+          "description": "Prima, Rubo and the druid clink their tankards together at the same table, three very different faces and sizes, all smiling.",
+          "camera": "Medium shot, slow push-in",
+          "characters": ["Prima", "Rubo", "Druid"],
+          "action": "Clink their tankards together.",
+          "end_pose": "The three of them raise their tankards high above the table: Prima with a huge tankard in his fist, Rubo with his spiked mace resting on his shoulder and a tankard held up, and the druid with his tankard lifted in a small, dignified toast, all of them smiling.",
+          "emotion": "Friendly and festive",
+          "duration_seconds": 4
+        },
+        {
+          "id": 4,
+          "description": "Close-up: the monk takes a long sip and sighs contentedly, his shoulders dropping, a warm calm smile on his face.",
+          "camera": "Close-up, slow push-in",
+          "characters": ["Monk"],
+          "action": "Takes a long sip and relaxes.",
+          "end_pose": "He lowers the tankard to his chest with both hands, his eyes closed, his shoulders relaxed and a peaceful smile on his flushed face.",
+          "emotion": "Peaceful and content",
+          "duration_seconds": 4
+        },
+        {
+          "id": 5,
+          "description": "The bartender climbs onto the bar and raises his giant barrel tankard high above his head to call for a toast, towering over the hall.",
+          "camera": "Wide shot from a low angle, slow push-in",
+          "characters": ["Bartender"],
+          "action": "Climbs onto the bar and raises his tankard.",
+          "end_pose": "He stands on top of the bar with his legs apart and one huge arm stretched up holding the big barrel tankard high, his other fist on his hip and his chest out, with a proud toothy grin.",
+          "emotion": "Proud and festive",
+          "duration_seconds": 4
+        },
+        {
+          "id": 6,
+          "description": "The whole table stands up and raises their tankards together. The monk stands on his tiptoes holding his tankard as high as he can.",
+          "camera": "Wide shot, slow push-in",
+          "characters": ["Monk", "Prima", "Rubo", "Druid"],
+          "action": "Stand up and raise their tankards.",
+          "end_pose": "All four stand around the table with their tankards raised high toward the center, the monk on his tiptoes with the tankard stretched up in both hands, Prima and Rubo towering beside him with their arms up and the druid with his tankard lifted calmly, all of them smiling.",
+          "emotion": "Festive and united",
+          "duration_seconds": 4
+        },
+        {
+          "id": 7,
+          "description": "Close-up of the monk's small tankard clinking against the bartender's huge tankard, with foam splashing into the air.",
+          "camera": "Close-up, slow push-in",
+          "characters": ["Monk", "Bartender"],
+          "action": "Clink their tankards together.",
+          "end_pose": "The monk's tankard and the bartender's huge tankard are pressed together in the center of the frame with foam splashing out, the monk looking up with a happy grin and the bartender leaning down with a toothy smile.",
+          "emotion": "Joyful",
+          "duration_seconds": 4
+        },
+        {
+          "id": 8,
+          "description": "The drummer hits the crash cymbal with a mighty swing, sending sparks and green fireflies bursting into the air.",
+          "camera": "Medium shot, quick push-in",
+          "characters": ["Axel"],
+          "action": "Hits the crash cymbal.",
+          "end_pose": "He stands up from the drum stool with both arms raised above his head holding the drumsticks, the crash cymbal still shaking beside him, his head thrown back and a huge grin on his face.",
+          "emotion": "Wild and triumphant",
+          "duration_seconds": 4
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "The party",
+      "summary": "The party reaches its peak: the band plays a wild duet and a heavy rhythm, the monk dances on the table, the druid throws hops like confetti, the bartender carries the monk on his shoulder, everyone hugs and the band plays the final chord.",
+      "location": {
+        "name": "The Troll Tavern, inside",
+        "description": "The warm, crowded main hall of the Troll Tavern, built inside the hollow of a giant tree: crooked wooden beams and thick roots curving along the ceiling, a huge stone fireplace crackling at the back, a long wooden bar with rows of wooden tankards and barrels behind it, a small wooden stage in one corner for the band, rough wooden tables and benches, hanging iron lanterns and a few green fireflies drifting in the air.",
+        "lighting": "Warm amber and orange firelight and lantern light, with soft deep blue-green shadows in the corners and a gentle green glow from the fireflies. It is indoors, so there is no moonlight.",
+        "time_of_day": "night",
+        "empty_scene": "a completely empty tavern hall: the long wooden bar with its tankards, the barrels, the rough wooden tables and benches, the small stage, the fireplace and the hanging lanterns",
+        "ambient_motion": "firelight flickering on the wooden walls, lantern flames swaying and sparks rising from the fireplace"
+      },
+      "characters": [
+        {
+          "name": "Monk",
+          "image": "input/normalized/monk.png",
+          "role": "protagonist",
+          "appearance": "The monk is an adult MAN: a gaunt, elongated, clean-shaven male face with no beard and no mustache, a bald head with thin gray hair on the sides only, a flat masculine chest and a long thin neck. He wears a plain BLACK hooded monk robe (a long cassock, one single garment) with a draped cowl around the shoulders, falling in one piece all the way down to his ankles and covering his legs completely, a brown leather belt and sandals, and carries a holy book and a red rosary. The robe stays black, it is never green. He NEVER wears pants, trousers or leggings: his legs are always hidden under the long skirt of the robe, and only his sandaled feet show below the hem.",
+          "state": "Euphoric, dancing and totally at home."
+        },
+        {
+          "name": "Bartender",
+          "image": "input/normalized/bartender.png",
+          "role": "supporting",
+          "appearance": "The bartender is a hulking green-skinned TROLL, twice as tall and three times as wide as the monk, with heavy tusks, a scarred face, a brown braided beard and a few tufts of hair, wearing massive spiked gray plate armor decorated with skulls, a fur loincloth with chains, and carrying a big wooden barrel tankard with metal bands.",
+          "state": "Jovial and triumphant."
+        },
+        {
+          "name": "Druid",
+          "image": "input/normalized/druid.png",
+          "role": "supporting",
+          "appearance": "The druid is an elderly human MAN with long gray hair, a long white-gray beard, glowing red eyes, a wise stern face, normal round human ears and normal skin color, wearing a green tunic with studded leather armor and chains, and carrying a wooden basket full of hops.",
+          "state": "Wise but, for once, joyful."
+        },
+        {
+          "name": "Axel",
+          "image": "input/normalized/axel.png",
+          "role": "supporting",
+          "appearance": "Axel is a stocky, very robust, heavily muscular TROLL drummer with dark gray-green skin, two small horns on the forehead, pointed ears, small tusks, short messy dark hair, a short full dark beard and glowing yellow eyes, with heavily tattooed arms, wearing a sleeveless black t-shirt with a small skull, dark baggy shorts and sneakers.",
+          "state": "Wild and joyful."
+        },
+        {
+          "name": "Saul",
+          "image": "input/normalized/saul.png",
+          "role": "supporting",
+          "appearance": "Saul is a lean TROLL lead guitarist with gray-green skin, two small horns on the forehead, pointed ears, glowing yellow eyes, a long black ponytail decorated with small bones, a long black coat over a band t-shirt, gray pants and sneakers.",
+          "state": "Intense and cocky."
+        },
+        {
+          "name": "Pedro",
+          "image": "input/normalized/pedro.png",
+          "role": "supporting",
+          "appearance": "Pedro is a green-skinned TROLL bassist with tusks, pointed ears, dark hair tied in a ponytail, a full dark beard, a ragged beige jacket over a black shirt, a dark ragged kilt and bare feet.",
+          "state": "Relaxed and in the groove."
+        },
+        {
+          "name": "Patricia",
+          "image": "input/normalized/patricia.png",
+          "role": "supporting",
+          "appearance": "Patricia is a slender, graceful FEMALE troll violinist with olive-green skin, long wavy black hair, pointed ears, small fangs, a sly smile and a delicate narrow feminine face with absolutely no beard and no facial hair, wearing black spiked leather armor with a corset and a long dark skirt.",
+          "state": "Sly and playful."
+        },
+        {
+          "name": "Prima",
+          "image": "input/normalized/prima.png",
+          "role": "supporting",
+          "appearance": "Prima is a very robust, stocky, broad-shouldered, barrel-chested TROLL with gray-green skin, pointed ears, round glasses, short dark hair, a thick full dark beard and small tusks, wearing a gray t-shirt and blue jeans.",
+          "state": "Friendly and festive."
+        },
+        {
+          "name": "Rubo",
+          "image": "input/normalized/rubo.png",
+          "role": "supporting",
+          "appearance": "Rubo is a muscular green-skinned TROLL with pointed ears, tusks, an orange beanie, a short white beard, a black sleeveless puffer vest, brown work pants and boots, holding a spiked mace.",
+          "state": "Friendly and festive."
+        }
+      ],
+      "mood": "Euphoric, joyful and warm.",
+      "shots": [
+        {
+          "id": 1,
+          "description": "The violinist and the lead guitarist stand back to back on the stage playing a fast duet, with sparks and green fireflies swirling around them.",
+          "camera": "Medium shot of the stage, slow orbit",
+          "characters": ["Patricia", "Saul"],
+          "action": "Play a fast duet back to back.",
+          "end_pose": "They stand back to back, Saul leaning forward with his guitar neck pointing toward the viewer and Patricia leaning back against him with her bow arm stretched wide, both with their heads tilted to the side and smirking.",
+          "emotion": "Cocky and playful",
+          "duration_seconds": 5
+        },
+        {
+          "id": 2,
+          "description": "The bassist and the drummer lock into a heavy rhythm side by side, the drummer pounding the toms while the bassist bounces on his bare feet.",
+          "camera": "Medium shot of the stage, slight handheld shake",
+          "characters": ["Pedro", "Axel"],
+          "action": "Play a heavy rhythm together.",
+          "end_pose": "Axel leans far to the side hitting a floor tom with a raised drumstick while Pedro, next to him, bounces with both bare feet off the floor, his bass held high and his head thrown back.",
+          "emotion": "Intense and in sync",
+          "duration_seconds": 4
+        },
+        {
+          "id": 3,
+          "description": "The monk spins on the tabletop with his arms out and his robe swirling, while Prima and Rubo stomp their feet and hold up their tankards.",
+          "camera": "Medium wide shot from a low angle, slow orbit",
+          "characters": ["Monk", "Prima", "Rubo"],
+          "action": "Spins on the table while the trolls stomp their feet.",
+          "end_pose": "The monk spins on the table with both arms stretched wide and his black robe flaring out around him, his head tilted back and the red rosary flying out on its string, while Prima and Rubo stand on each side with their tankards raised high, grinning.",
+          "emotion": "Euphoric",
+          "duration_seconds": 5
+        },
+        {
+          "id": 4,
+          "description": "The old druid starts to dance stiffly and then more freely, tossing hops into the air like confetti so that green cones rain down over the hall.",
+          "camera": "Medium shot, slow push-in",
+          "characters": ["Druid"],
+          "action": "Dances and throws hops into the air.",
+          "end_pose": "He stands with both arms thrown up and a handful of green hop cones flying out of his fingers, his long gray hair and white beard flying, a rare broad smile on his stern face and the wooden basket hanging at his hip.",
+          "emotion": "Joyful and uninhibited",
+          "duration_seconds": 4
+        },
+        {
+          "id": 5,
+          "description": "The bartender lifts the monk onto his huge shoulder and carries him through the hall like a trophy while the monk holds up his tankard, beaming.",
+          "camera": "Wide shot, slow tracking alongside them",
+          "characters": ["Monk", "Bartender"],
+          "action": "Carries the monk on his shoulder.",
+          "end_pose": "The monk sits on the bartender's huge shoulder holding his tankard high above his head with both hands, his black robe hanging down and a beaming smile, while the bartender walks forward with the big tankard in his other hand, grinning.",
+          "emotion": "Triumphant",
+          "duration_seconds": 5
+        },
+        {
+          "id": 6,
+          "description": "All the regulars crowd together around the monk with their arms around each other's shoulders, swaying side to side to the music with their tankards raised.",
+          "camera": "Medium wide shot, slow push-in",
+          "characters": ["Monk", "Prima", "Rubo", "Druid"],
+          "action": "Sway together with their arms over each other's shoulders.",
+          "end_pose": "The four stand in a tight row with their arms over each other's shoulders, the monk in the middle looking small between the big trolls, all of them leaning to the same side with their tankards raised and wide smiles.",
+          "emotion": "Warm and united",
+          "duration_seconds": 5
+        },
+        {
+          "id": 7,
+          "description": "The whole band hits the last chord together on the stage, with a burst of sparks and green fireflies exploding around them.",
+          "camera": "Wide shot of the stage, slow push-in",
+          "characters": ["Axel", "Saul", "Pedro", "Patricia"],
+          "action": "Hit the final chord together.",
+          "end_pose": "The four band members freeze on the stage in a final pose: the drummer with both sticks raised high, the guitarist with one arm thrown up in the air, the bassist with his head down over the bass and the violinist with her bow lifted high, all of them grinning.",
+          "emotion": "Triumphant",
+          "duration_seconds": 5
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Night falls on the tavern",
+      "summary": "The camera leaves the party and pulls back from the Troll Tavern, glowing and full of music in the middle of the misty forest, as the film ends.",
+      "location": {
+        "name": "The Troll Tavern clearing",
+        "description": "A small clearing at the edge of the misty forest with an old half-timbered medieval inn built into the roots of a giant tree, mossy stone arch, a wooden hanging sign that reads LA TABERNA TROLL, warm hanging lanterns, a fireplace glowing inside, wooden benches and tables, barrels and a cobblestone yard.",
+        "lighting": "Cold moonlight and green fog outside, with warm amber light and orange glows pouring out of the tavern door and windows.",
+        "time_of_day": "night",
+        "image": "input/tavern.jpeg",
+        "empty_scene": "a completely empty, quiet clearing in front of the tavern: the cobblestone yard, the barrels, the wooden benches, the lanterns and the giant tree",
+        "ambient_motion": "fog drifting slowly across the cobblestones, lantern flames flickering and warm light dancing"
+      },
+      "characters": [],
+      "mood": "Warm, peaceful and satisfied, a happy ending.",
+      "shots": [
+        {
+          "id": 1,
+          "description": "The Troll Tavern seen from the clearing at night. Warm amber light pours out of the windows and the door, the lanterns glow and the hanging sign sways in the breeze while the fog gently drifts across the cobblestones.",
+          "camera": "Wide shot, slow pull-back",
+          "characters": [],
+          "location_reference": true,
+          "duration_seconds": 5
+        }
+      ]
     }
   ]
 }

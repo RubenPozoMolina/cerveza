@@ -1,4 +1,5 @@
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -49,6 +50,33 @@ def build_prompt(character: dict, style: str = STYLE) -> str:
     return PROMPT_TEMPLATE.format(
         style=style, features=character["features"], horns=HORNS[character["horns"]]
     )
+
+
+RUN_DIR_PATTERN = re.compile(r"^run_(\d+)$")
+
+
+def next_run_dir(base: str | Path) -> Path:
+    """Create and return the folder of a new run: `<base>/run_0001`, `run_0002`, ...
+
+    The number grows with every execution, so the folder with the highest number always
+    holds the latest output. Other files and folders inside `base` are ignored.
+    """
+    base = Path(base)
+    base.mkdir(parents=True, exist_ok=True)
+    numbers = [
+        int(match.group(1))
+        for path in base.iterdir()
+        if path.is_dir() and (match := RUN_DIR_PATTERN.match(path.name))
+    ]
+    number = max(numbers, default=0) + 1
+    while True:
+        run_dir = base / f"run_{number:04d}"
+        try:
+            run_dir.mkdir()
+        except FileExistsError:
+            number += 1
+            continue
+        return run_dir
 
 
 def load_screenplay(path: str | Path | None = None) -> dict:
